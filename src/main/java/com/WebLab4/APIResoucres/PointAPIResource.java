@@ -1,23 +1,44 @@
 package com.WebLab4.APIResoucres;
 
-import com.weblab4.weblab4back.JWT.JWTUtil;
-import com.weblab4.weblab4back.database.databaseServices.PointService;
-import com.weblab4.weblab4back.database.databaseServices.UserService;
-import com.weblab4.weblab4back.database.models.Point;
-import com.weblab4.weblab4back.database.models.User;
-import com.weblab4.weblab4back.requestTemplates.PointRequest;
-import com.weblab4.weblab4back.responseTemplates.PointResponseTemplate;
-import com.weblab4.weblab4back.utils.AreaFucntions;
+import com.WebLab4.APIResoucres.beans.HitRatio;
+import com.WebLab4.APIResoucres.beans.HitStatistics;
+import com.WebLab4.APIResoucres.beans.mbeans.HitRatioMXBean;
+import com.WebLab4.APIResoucres.beans.mbeans.HitStatisticsMXBean;
+import com.WebLab4.JWT.JWTUtil;
+import com.WebLab4.database.databaseServices.PointService;
+import com.WebLab4.database.databaseServices.UserService;
+import com.WebLab4.database.models.Point;
+import com.WebLab4.database.models.User;
+import com.WebLab4.requestTemplates.PointRequest;
+import com.WebLab4.responseTemplates.PointResponseTemplate;
+import com.WebLab4.utils.AreaFucntions;
 import jakarta.ejb.EJB;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
+import javax.management.MBeanServer;
+import javax.management.ObjectName;
+import java.lang.management.ManagementFactory;
 import java.util.List;
 
 @Path("/point")
 public class PointAPIResource {
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    private static final HitStatistics hitStats = new HitStatistics();
+    private static final HitRatio hitRatio = new HitRatio(hitStats);
 
+    static {
+        try {
+            MBeanServer mBeanServer = ManagementFactory.getPlatformMBeanServer();
+            mBeanServer.registerMBean(hitStats, new ObjectName("com.WebLab4:type=HitStatistics"));
+            mBeanServer.registerMBean(hitRatio, new ObjectName("com.WebLab4:type=HitRatio"));
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     @EJB
     PointService pointService;
 
@@ -49,6 +70,9 @@ public class PointAPIResource {
             return Response.status(Response.Status.UNAUTHORIZED).entity("User not found").build();
 
         boolean hitResult = AreaFucntions.hitCheck(request.getX(), request.getY(), request.getR());
+        ////////////////////////////
+        hitStats.addPoint(hitResult);
+        ////////////////////////////
         pointService.add(new Point(request.getX(), request.getY(), request.getR(), hitResult, owner));
 
         return Response.status(Response.Status.CREATED).entity(hitResult).build();

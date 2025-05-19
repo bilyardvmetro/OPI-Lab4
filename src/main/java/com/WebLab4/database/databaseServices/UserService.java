@@ -1,7 +1,7 @@
 package com.WebLab4.database.databaseServices;
 
-import com.weblab4.weblab4back.database.models.User;
-import com.weblab4.weblab4back.utils.PasswordHasher;
+import com.WebLab4.database.models.User;
+import com.WebLab4.utils.PasswordHasher;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;

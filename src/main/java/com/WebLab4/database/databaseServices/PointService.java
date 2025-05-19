@@ -1,7 +1,7 @@
 package com.WebLab4.database.databaseServices;
 
 
-import com.weblab4.weblab4back.database.models.Point;
+import com.WebLab4.database.models.Point;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;

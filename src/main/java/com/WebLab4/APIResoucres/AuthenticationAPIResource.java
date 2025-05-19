@@ -1,9 +1,9 @@
 package com.WebLab4.APIResoucres;
 
-import com.weblab4.weblab4back.JWT.JWTUtil;
-import com.weblab4.weblab4back.database.databaseServices.UserService;
-import com.weblab4.weblab4back.database.models.User;
-import com.weblab4.weblab4back.responseTemplates.AuthResponseTemplate;
+import com.WebLab4.JWT.JWTUtil;
+import com.WebLab4.database.databaseServices.UserService;
+import com.WebLab4.database.models.User;
+import com.WebLab4.responseTemplates.AuthResponseTemplate;
 import jakarta.ejb.EJB;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
